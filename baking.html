@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Crockery & Baking Catalog</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f0eb;
+      padding: 40px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    header h1 { font-size: 2.4rem; color: #4a2c0a; }
+    header p  { color: #8b5e3c; margin-top: 8px; font-size: 1.1rem; }
+
+    /* ── CAROUSEL ── */
+    .carousel-section { margin-bottom: 60px; }
+    .carousel-section h2 {
+      text-align: center;
+      color: #4a2c0a;
+      margin-bottom: 24px;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    .carousel-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .arrow {
+      background: #4a2c0a;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      z-index: 10;
+      transition: background 0.2s;
+    }
+    .arrow:hover { background: #7a4a1e; }
+
+    .carousel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      overflow: hidden;
+      width: 100%;
+      max-width: 1100px;
+      min-height: 420px;
+      position: relative;
+    }
+
+    .c-card {
+      text-align: center;
+      background: white;
+      border-radius: 14px;
+      padding: 18px;
+      width: 300px;
+      flex-shrink: 0;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+      z-index: 1;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+      transform: scale(0.92);
+    }
+    .c-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .c-card p {
+      margin-top: 12px;
+      font-weight: bold;
+      color: #4a2c0a;
+      font-size: 1rem;
+    }
+    .c-card.active {
+      transform: scale(1.06);
+      z-index: 5;
+      box-shadow: 0 16px 44px rgba(74, 44, 10, 0.45);
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #c9a87c;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .dot.active { background: #4a2c0a; }
+
+    /* ── CATALOG ROWS ── */
+    .catalog-section { margin-bottom: 56px; }
+    .catalog-section h2 {
+      color: #4a2c0a;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #c9a87c;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .item-card {
+      background: white;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      z-index: 1;
+      position: relative;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+    }
+    .item-card:hover {
+      transform: scale(1.06);
+      z-index: 5;
+      box-shadow: 0 16px 44px rgba(74, 44, 10, 0.45);
+    }
+    .item-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .item-card p {
+      margin-top: 12px;
+      font-weight: bold;
+      color: #4a2c0a;
+      font-size: 1rem;
+    }
+    .item-card span {
+      display: block;
+      color: #8b5e3c;
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍞 Kitchen Essentials Catalog</h1>
+    <p>Crockery & Baking Utensils</p>
+  </header>
+
+  <!-- CAROUSEL -->
+  <div class="carousel-section">
+    <h2>✨ Featured Items</h2>
+    <div class="carousel-wrapper">
+      <button class="arrow" id="prev">&#8592;</button>
+      <div class="carousel" id="carousel"></div>
+      <button class="arrow" id="next">&#8594;</button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <!-- ROW 1: Baking Utensils -->
+  <div class="catalog-section">
+    <h2>🥄 Baking Utensils</h2>
+    <div class="row">
+      <div class="item-card">
+        <img src="whisk.png" alt="Whisk">
+        <p>Whisk</p><span>Stainless Steel</span>
+      </div>
+      <div class="item-card">
+        <img src="spatula.png" alt="Spatula">
+        <p>Spatula</p><span>Silicone Handle</span>
+      </div>
+      <div class="item-card">
+        <img src="rolling_pin_1776073204045.png" alt="Rolling Pin">
+        <p>Rolling Pin</p><span>Wooden</span>
+      </div>
+      <div class="item-card">
+        <img src="measuring_spoons_1776073247280.png" alt="Measuring Spoons">
+        <p>Measuring Spoons</p><span>Set of 6</span>
+      </div>
+      <div class="item-card">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&h=200&fit=crop" alt="Baking Tray">
+        <p>Baking Tray</p><span>Non-stick</span>
+      </div>
+      <div class="item-card">
+        <img src="https://images.unsplash.com/photo-1607478900766-efe13248b125?w=300&h=200&fit=crop" alt="Piping Bag">
+        <p>Piping Bag Set</p><span>12 Nozzles</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 2: Mixing & Prep -->
+  <div class="catalog-section">
+    <h2>🥣 Mixing & Prep</h2>
+    <div class="row">
+      <div class="item-card">
+        <img src="mixing_bowls_1776073222386.png" alt="Mixing Bowls">
+        <p>Mixing Bowls</p><span>Set of 3</span>
+      </div>
+      <div class="item-card">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&h=200&fit=crop" alt="Stand Mixer">
+        <p>Stand Mixer</p><span>5 Qt Bowl</span>
+      </div>
+      <div class="item-card">
+        <img src="https://images.unsplash.com/photo-1585515320310-259814833e62?w=300&h=200&fit=crop" alt="Sieve">
+        <p>Flour Sieve</p><span>Fine Mesh</span>
+      </div>
+      <div class="item-card">
+        <img src="https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=300&h=200&fit=crop" alt="Cutting Board">
+        <p>Cutting Board</p><span>Bamboo</span>
+      </div>
+      <div class="item-card">
+        <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?w=300&h=200&fit=crop" alt="Dough Scraper">
+        <p>Dough Scraper</p><span>Stainless Steel</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 3: Crockery -->
+  <div class="catalog-section">
+    <h2>🍽️ Crockery</h2>
+    <div class="row">
+      <div class="item-card">
+        <img src="ceramic_plates_1776073395492.png" alt="Ceramic Plates">
+        <p>Ceramic Plates</p><span>Set of 4</span>
+      </div>
+      <div class="item-card">
+        <img src="teacup_1776073420773.png" alt="Teacup">
+        <p>Teacup Set</p><span>Bone China</span>
+      </div>
+      <div class="item-card">
+        <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=300&h=200&fit=crop" alt="Soup Bowl">
+        <p>Soup Bowls</p><span>Set of 6</span>
+      </div>
+      <div class="item-card">
+        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=200&fit=crop" alt="Serving Platter">
+        <p>Serving Platter</p><span>Oval, 14 inch</span>
+      </div>
+      <div class="item-card">
+        <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=300&h=200&fit=crop" alt="Mug Set">
+        <p>Mug Set</p><span>Set of 4</span>
+      </div>
+      <div class="item-card">
+        <img src="https://images.unsplash.com/photo-1603199506016-b9a594b593c0?w=300&h=200&fit=crop" alt="Gravy Boat">
+        <p>Gravy Boat</p><span>Ceramic White</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 4: Bakeware -->
+  <div class="catalog-section">
+    <h2>🎂 Bakeware</h2>
+    <div class="row">
+      <div class="item-card">
+        <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=300&h=200&fit=crop" alt="Cake Tin">
+        <p>Cake Tin</p><span>Round, 9 inch</span>
+      </div>
+      <div class="item-card">
+        <img src="https://images.unsplash.com/photo-1559181567-c3190ca9be46?w=300&h=200&fit=crop" alt="Muffin Tray">
+        <p>Muffin Tray</p><span>12 Cup</span>
+      </div>
+      <div class="item-card">
+        <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc7c?w=300&h=200&fit=crop" alt="Loaf Pan">
+        <p>Loaf Pan</p><span>Non-stick</span>
+      </div>
+      <div class="item-card">
+        <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=300&h=200&fit=crop" alt="Tart Pan">
+        <p>Tart Pan</p><span>Removable Base</span>
+      </div>
+      <div class="item-card">
+        <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=300&h=200&fit=crop" alt="Springform Pan">
+        <p>Springform Pan</p><span>10 inch</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const featured = [
+      { src: "ceramic_plates_1776073395492.png",  name: "Ceramic Plates" },
+      { src: "mixing_bowls_1776073222386.png",     name: "Mixing Bowls" },
+      { src: "rolling_pin_1776073204045.png",      name: "Rolling Pin" },
+      { src: "measuring_spoons_1776073247280.png", name: "Measuring Spoons" },
+      { src: "teacup_1776073420773.png",           name: "Teacup" },
+      { src: "spatula.png",                        name: "Spatula" },
+      { src: "whisk.png",                          name: "Whisk" },
+    ];
+
+    let current = 0;
+    const carousel = document.getElementById("carousel");
+    const dotsEl   = document.getElementById("dots");
+
+    featured.forEach((item, i) => {
+      const card = document.createElement("div");
+      card.className = "c-card";
+      card.innerHTML = `<img src="${item.src}" alt="${item.name}"><p>${item.name}</p>`;
+      card.addEventListener("click", () => goTo(i));
+      carousel.appendChild(card);
+
+      const dot = document.createElement("div");
+      dot.className = "dot";
+      dot.addEventListener("click", () => goTo(i));
+      dotsEl.appendChild(dot);
+    });
+
+    function goTo(index) {
+      current = (index + featured.length) % featured.length;
+      render();
+    }
+
+    function render() {
+      carousel.querySelectorAll(".c-card").forEach((c, i) => c.classList.toggle("active", i === current));
+      dotsEl.querySelectorAll(".dot").forEach((d, i) => d.classList.toggle("active", i === current));
+      carousel.querySelectorAll(".c-card")[current].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    }
+
+    document.getElementById("prev").addEventListener("click", () => goTo(current - 1));
+    document.getElementById("next").addEventListener("click", () => goTo(current + 1));
+
+    render();
+  </script>
+
+</body>
+</html>
